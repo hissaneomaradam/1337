@@ -6,11 +6,13 @@
 /*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:03:08 by ohissane          #+#    #+#             */
-/*   Updated: 2026/11/29 21:07:06 by ohissane         ###   ########.fr       */
+/*   Updated: 2026/12/03 20:40:45 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
+#include <inttypes.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 t_list	*get_node(t_list **head_s, int fd)
@@ -31,8 +33,76 @@ t_list	*get_node(t_list **head_s, int fd)
 	new_n->fd = fd;
 	new_n->stash = NULL;
 	new_n->next = *head_s;
+	*head_s = new_n;
+	return (new_n);
 }
 
+static void	free_n(int fd, t_list **head_s)
+{
+	t_list	*curr;
+	t_list	*prev;
+
+	curr = *head_s;
+	prev = NULL;
+	while (curr)
+	{
+		if (curr->fd == fd)
+		{
+			if (prev == NULL)
+				*head_s = curr->next;
+			else
+				prev->next = curr->next;
+			free(curr->stash);
+			free(curr);
+			return ;
+		}
+		prev = curr;
+		curr = curr->next;
+	}
+}
+
+static char	*readn(t_list *n)
+{
+	char	*buffer;
+	char	*old_stash;
+	ssize_t	bytes_read;
+
+	buffer = malloc((size_t)BUFFER_SIZE + 1);
+	if (!buffer)
+		return (NULL);
+	bytes_read = read(n->fd, buffer, BUFFER_SIZE);
+	while (bytes_read > 0)
+	{
+		buffer[bytes_read] = '\0';
+		old_stash = n->stash;
+		n->stash = ft_strjoin(old_stash, buffer);
+		free(old_stash);
+		if (!n->stash || ft_strchr(n->stash, '\n'))
+			break ;
+		bytes_read = read(n->fd, buffer, BUFFER_SIZE);
+	}
+	free(buffer);
+	if (bytes_read == -1 || !n->stash)
+		return (NULL);
+	return (n->stash);
+}
+
+static char	*cleanreturn(char **stash)
+{
+	char	*old_stash;
+	char	*line;
+	size_t	i;
+
+	if (!*stash || !**stash)
+		return (NULL);
+	i = 0;
+	while ((*stash)[i] && (*stash)[i] != '\n')
+		i++;
+	if ((*stash)[i] == '\n')
+		i++;
+	line = ft_substr(*stash, i, ft_strlen(*stash));
+
+}
 char	*get_next_line_bonus(int fd)
 {
 	static t_list	*head_s;

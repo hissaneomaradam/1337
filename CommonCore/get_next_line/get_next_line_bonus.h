@@ -24,7 +24,7 @@ typedef struct s_list
 }	t_list;
 
 # ifndef BUFFER_SIZE
-# define BUFFER_SIZE 8
+#  define BUFFER_SIZE 8
 # endif
 
 char	*get_next_line_bonus(int fd);
