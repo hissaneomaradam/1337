@@ -27,7 +27,7 @@ typedef struct s_list
 #  define BUFFER_SIZE 8
 # endif
 
-char	*get_next_line_bonus(int fd);
+char	*get_next_line(int fd);
 
 size_t	ft_strlen(const char *s);
 char	*ft_strchr(const char *s, int c);
