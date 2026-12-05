@@ -6,7 +6,7 @@
 /*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 09:38:27 by ohissane          #+#    #+#             */
-/*   Updated: 2026/11/26 22:29:19 by ohissane         ###   ########.fr       */
+/*   Updated: 2026/12/04 22:34:26 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,19 +31,18 @@ static char	*ft_readn(int fd, char **stash)
 	b = malloc((size_t)BUFFER_SIZE + 1);
 	if (!b)
 		return (cleanreturn(stash));
-	bytes_read = 1;
-	while (!ft_strchr(*stash, '\n') && bytes_read > 0)
+	bytes_read = read(fd, b, BUFFER_SIZE);
+	while (bytes_read > 0)
 	{
+		b[bytes_read] = '\0';
+		old_s = *stash;
+		*stash = ft_strjoin(old_s, b);
+		free(old_s);
+		if (!*stash)
+			return (cleanreturn(&b));
+		if (ft_strchr(b, '\n'))
+			break ;
 		bytes_read = read(fd, b, BUFFER_SIZE);
-		if (bytes_read > 0)
-		{
-			b[bytes_read] = '\0';
-			old_s = *stash;
-			*stash = ft_strjoin(old_s, b);
-			free(old_s);
-			if (!*stash)
-				return (cleanreturn(&b));
-		}
 	}
 	free(b);
 	if (bytes_read == -1)

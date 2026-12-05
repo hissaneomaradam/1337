@@ -6,13 +6,13 @@
 /*   By: ohissane <ohissane@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:03:08 by ohissane          #+#    #+#             */
-/*   Updated: 2026/12/03 23:40:27 by ohissane         ###   ########.fr       */
+/*   Updated: 2026/12/05 01:03:16 by ohissane         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-t_list	*get_node(t_list **head_s, int fd)
+static t_list	*get_node(t_list **head_s, int fd)
 {
 	t_list	*curr;
 	t_list	*new_n;
