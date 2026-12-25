@@ -1,0 +1,24 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_adaptive.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 12:14:53 by bbenmoui          #+#    #+#             */
+/*   Updated: 2026/12/09 09:54:17 by ohissane         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+int	ft_adaptive(t_arg_info **ops, t_stack **l, t_rsra *rsra)
+{
+	if ((*ops)->disorder_ratio < 0.2)
+		return (ft_simple(l, rsra));
+	else if ((*ops)->disorder_ratio < 0.5)
+		return (ft_medium(l, rsra));
+	if ((*ops)->disorder_ratio >= 0.5 && (*ops)->disorder_ratio <= 1)
+		return (ft_complex(l, rsra, ops));
+	return (0);
+}

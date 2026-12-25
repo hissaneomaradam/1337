@@ -1,0 +1,91 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_swap_push_bonus.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 11:09:14 by bbenmoui          #+#    #+#             */
+/*   Updated: 2026/12/02 10:29:05 by bbenmoui         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "checker_bonus.h"
+
+int	ft_swap_a(t_list **head)
+{
+	int	j;
+	int	h;
+
+	j = 0;
+	h = 0;
+	if (head && *head && (*head)->next)
+	{
+		j = (*head)->i;
+		h = (*head)->rank;
+		(*head)->i = (*head)->next->i;
+		(*head)->rank = (*head)->next->rank;
+		(*head)->next->i = j;
+		(*head)->next->rank = h;
+		return (1);
+	}
+	return (0);
+}
+
+int	ft_swap_b(t_list **head)
+{
+	int	j;
+	int	h;
+
+	j = 0;
+	h = 0;
+	if (head && *head && (*head)->next)
+	{
+		j = (*head)->i;
+		h = (*head)->rank;
+		(*head)->i = (*head)->next->i;
+		(*head)->rank = (*head)->next->rank;
+		(*head)->next->i = j;
+		(*head)->next->rank = h;
+		return (1);
+	}
+	return (0);
+}
+
+int	ft_swap_a_and_swap_b(t_list **heada, t_list **headb)
+{
+	int	swapped;
+
+	swapped = 0;
+	if (ft_swap_b(headb))
+		swapped++;
+	if (ft_swap_a(heada))
+		swapped++;
+	return (swapped);
+}
+
+int	ft_push_a(t_list **heada, t_list **headb)
+{
+	if (headb != NULL && *headb != NULL && heada != NULL)
+	{
+		ft_push_ax(heada, headb);
+		return (1);
+	}
+	else
+	{
+		return (0);
+	}
+}
+
+int	ft_push_b(t_list **headb, t_list **heada)
+{
+	if (heada != NULL && *heada != NULL && headb != NULL)
+	{
+		ft_push_ax(headb, heada);
+		return (1);
+	}
+	else
+	{
+		return (0);
+	}
+}

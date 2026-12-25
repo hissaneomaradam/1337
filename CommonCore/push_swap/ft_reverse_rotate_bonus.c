@@ -1,0 +1,25 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_reverse_rotate_bonus.c                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bbenmoui <bbenmoui@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 11:09:26 by bbenmoui          #+#    #+#             */
+/*   Updated: 2026/12/02 16:30:07 by bbenmoui         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "checker_bonus.h"
+
+int	reverse_rotate_a_and_b(t_list **heada, t_list **headb)
+{
+	int	rotated;
+
+	rotated = 0;
+	if (reverse_rotate_a(heada))
+		rotated++;
+	if (reverse_rotate_b(headb))
+		rotated++;
+	return (rotated);
+}
