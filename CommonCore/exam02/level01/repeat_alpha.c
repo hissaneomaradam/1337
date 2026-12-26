@@ -1,47 +1,74 @@
 #include <unistd.h>
-int	not_alphalower(char av)
+int	lower(char c)
 {
-	if (av >= 'a' && av <= 'z')
-		return (0);
-	return (1);
+	char	*alph = "abcdefghijklmnopqrstuvwxyz";
+	int	i;
+
+	i = 0;
+	while (alph[i])
+	{
+		if (alph[i] == c)
+			return (i);
+		i++;
+	}
+	return (-1);
 }
+
+int	upper(char c)
+{
+	char	*a;
+	int	i;
+
+	a = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+	i = 0;
+	while (a[i])
+	{
+		if (a[i] == c)
+			return (i);
+		i++;
+	}
+	return (-1);
+}
+
 int	main(int ac, char **av)
 {
 
-	int	index;
 	int	i;
-	int	j;
+	int	count;
+	int	countl;
+	int	countu;
 	if (ac != 2)
 	{
 		write(1, "\n", 1);
 		return (0);
 	}
 
-	char *arr= "abcdefghijklmnopqrstuvwxyz";
-
 	i = 0;
-	index = 0;
+	count = 0;
+	countu = 0;
+	countl = 0;
 	while (av[1][i])
 	{
-		if (not_alphalower(av[1][i]))
+		if (upper(av[1][i]) < 0 && lower(av[1][i]) < 0)
 			write(1, &av[1][i], 1);
 		else
 		{
-			j = 0;
-			while (arr[j])
+			countl = lower(av[1][i]);
+			countu = upper(av[1][i]);
+			if (countl > countu)
+				count = countl;
+			else
+				count = countu;
+			while (count >= 0)
 			{
-				if (av[1][i] == arr[j])
-				{
-					index = j;
-					while (index >= 0)
-					{
-						write(1, &av[1][i], 1);
-						index--;
-					}
-				}
-				j++;
+				write(1, &av[1][i], 1);
+				count--;
 			}
+			count = 0;
+			countl = 0;
+			countu = 0;
 		}
 		i++;
 	}
+	write(1, "\n", 1);
 }
